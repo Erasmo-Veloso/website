@@ -1,10 +1,11 @@
 import { Avatar, AvatarImage, AvatarFallback, Typography } from '@commitpt/design-system'
 import { ArrowRight } from 'lucide-react'
-import contributorsData from '@/src/contributors.json'
+import { getContributors } from '@/src/data/contributors'
 
-const preview = contributorsData.slice(0, 5)
+export default async function ContributorsTeaser() {
+  const contributors = await getContributors()
+  const preview = contributors.slice(0, 5)
 
-export default function ContributorsTeaser() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">

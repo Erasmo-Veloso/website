@@ -60,7 +60,9 @@ src/
     ContributorCard.tsx     ← card reutilizado na página /contributors
     Footer.tsx              ← rodapé com CTAs e navegação
   reviews.json              ← 4 testemunhos de membros
-  contributors.json         ← 6 contribuidores ativos
+  data/
+    contributors.ts         ← busca contribuidores automaticamente do GitHub
+    contributorOverrides.ts ← dados curados (role, LinkedIn, etc.) por username
   types/
     declarations.d.ts       ← declarações globais de tipos TypeScript
 
@@ -181,22 +183,35 @@ Existem dois destinos de conversão no website:
 }
 ```
 
-### Adicionar um contribuidor (`src/contributors.json`)
+### Adicionar / enriquecer um contribuidor
 
-```json
-{
-  "name": "Nome Completo",
-  "role": "Cargo @ Empresa",
-  "bio": "Breve descrição.",
-  "githubUsername": "username",
-  "linkedin": "https://linkedin.com/in/...",
-  "github": "https://github.com/...",
-  "instagram": "https://instagram.com/...",
-  "website": "https://..."
+A lista de contribuidores é obtida **automaticamente** da API do GitHub — os
+contribuidores do repositório `commitpt/website`, ordenados por número de
+contribuições (`src/data/contributors.ts`). Quem faz commit passa a aparecer
+sozinho, com nome, bio e website vindos do perfil público do GitHub.
+
+O GitHub não expõe `role`, `linkedin` nem `instagram`. Para preencher esses
+campos (ou substituir o nome/bio do perfil), adiciona uma entrada em
+`src/data/contributorOverrides.ts`, com a chave igual ao username do GitHub:
+
+```ts
+const contributorOverrides: Record<string, ContributorOverride> = {
+  username: {
+    name: 'Nome Completo',
+    role: 'Cargo @ Empresa',
+    bio: 'Breve descrição.',
+    linkedin: 'https://linkedin.com/in/...',
+    instagram: 'https://instagram.com/...',
+    email: 'nome@exemplo.com',
+    website: 'https://...',
+  },
 }
 ```
 
-Os campos `linkedin`, `github`, `instagram`, `email` e `website` são opcionais. O campo obrigatório para o avatar é `githubUsername` — a imagem é carregada diretamente de `github.com/{githubUsername}.png`.
+Todos os campos do override são opcionais. O avatar vem sempre de
+`github.com/{username}.png`. Os dados são revalidados a cada hora (ISR).
+Define a variável de ambiente `GITHUB_TOKEN` para subir o limite de pedidos à
+API do GitHub de 60 para 5000 por hora (opcional).
 
 ---
 
