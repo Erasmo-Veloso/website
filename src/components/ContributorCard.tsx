@@ -1,17 +1,6 @@
 import { Avatar, AvatarImage, AvatarFallback, Typography } from '@commitpt/design-system'
 import { Mail, Globe } from 'lucide-react'
-
-interface Contributor {
-  name: string
-  role: string
-  bio: string
-  githubUsername: string
-  linkedin?: string | null
-  github?: string | null
-  instagram?: string | null
-  email?: string | null
-  website?: string | null
-}
+import type { Contributor } from '@/src/data/contributors'
 
 function LinkedInIcon() {
   return (

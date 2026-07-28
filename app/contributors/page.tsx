@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Header from '@/src/components/Header'
 import Footer from '@/src/components/Footer'
-import ContributorCard, { type Contributor } from '@/src/components/ContributorCard'
-import contributorsData from '@/src/contributors.json'
+import ContributorCard from '@/src/components/ContributorCard'
+import { getContributors } from '@/src/data/contributors'
 import { ArrowRight } from 'lucide-react'
 import { buttonVariants, Typography } from '@commitpt/design-system'
 
@@ -32,9 +32,12 @@ export const metadata: Metadata = {
   },
 }
 
-const contributors: Contributor[] = contributorsData
+// Re-fetch contributor data from GitHub at most once per hour (ISR).
+export const revalidate = 3600
 
-export default function ContributorsPage() {
+export default async function ContributorsPage() {
+  const contributors = await getContributors()
+
   return (
     <div className="min-h-screen">
       <Header />
